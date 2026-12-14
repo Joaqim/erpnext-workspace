@@ -109,4 +109,5 @@ In a NixOS configuration:
 Site definitions, database settings, secrets, reverse proxies and access control belong in the consuming repository.
 
 `sites/common_site_config.json` holds development defaults such as `developer_mode`.
-frappe-nix's NixOS module and container entrypoint copy a shipped `common_site_config.json` into the runtime bench once, when none exists there, so check what the built package contains before a first production deployment.
+The built package does not ship it: its `bench/sites/` holds only `apps.txt`, `apps.json` and `assets/`.
+frappe-nix's NixOS module and container entrypoint would copy a shipped `common_site_config.json` into the runtime bench once, so re-check this after a frappe-nix update.
