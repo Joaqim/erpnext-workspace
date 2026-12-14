@@ -84,12 +84,14 @@ Add the repository as a flake input and let it share the consumer's frappe-nix, 
   inputs = {
     frappe-nix.url = "github:Avunu/frappe-nix/release";
     erpnext-workspace = {
-      url = "github:Joaqim/erpnext-workspace";
+      url = "git+https://github.com/Joaqim/erpnext-workspace";
       inputs.frappe-nix.follows = "frappe-nix";
     };
   };
 }
 ```
+
+Use a `git+https` URL, not `github:`: the `github:` fetcher downloads a tarball without the `apps/*` submodules, and evaluation fails with "Project root for package 'erpnext' is empty".
 
 When the consumer overrides frappe-nix this way, `uv.lock` here was resolved against a possibly different frappe-nix revision; keep the two close, or relock here after updating.
 
