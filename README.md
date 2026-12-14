@@ -13,6 +13,7 @@ Deployment configuration, secrets and site definitions live in the repositories 
 | `pyproject.toml` | The uv workspace root; `apps/*` are its members. |
 | `uv.lock` | The resolved Python dependency set that uv2nix builds from. |
 | `apps/frappe`, `apps/erpnext` | Git submodules pinned to release tags on the `version-16` branch. |
+| `node-locks/frappe/ui` | A fallback `yarn.lock` forced over `apps/frappe/ui/yarn.lock`, which does not cover its `package.json` at v16.65.0 (`dompurify ^3.4.0` is missing). |
 | `sites/apps.txt`, `sites/apps.json` | The app registry and each app's pinned commit. |
 | `sites/common_site_config.json` | Bench-wide development defaults written by the frappe-nix scaffolder. |
 | `secrets/` | Reserved for age-encrypted secrets; empty apart from its readme. |
@@ -65,6 +66,7 @@ git commit -m "bump: frappe v16.66.0, erpnext v16.64.0"
 ```
 
 `just bump` runs `nix run .#relock`, which rewrites `uv.lock` against the frappe-nix revision in `flake.lock`.
+After a bump, check whether `apps/frappe/ui/yarn.lock` still misses entries; if upstream has fixed it, delete `node-locks/frappe/ui`, and if the build reports another uncovered lock, force a fallback with `nix run .#relock -- --node-locks <app>/<dir>`.
 Commit the submodule pointers, `sites/apps.json` and `uv.lock` together; when an app gains a Python dependency, a stale `uv.lock` fails evaluation.
 To move to a newer frappe-nix, run `nix flake update frappe-nix`, then `just relock`, and read frappe-nix's `docs/development/upgrading.md` before taking a major release.
 
