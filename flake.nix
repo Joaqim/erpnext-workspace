@@ -7,6 +7,8 @@
     frappe-nix.url = "github:Avunu/frappe-nix/release";
     # flake-parts resolves perSystem `pkgs` from an input literally named `nixpkgs`.
     nixpkgs.follows = "frappe-nix/nixpkgs";
+    # devenv's container outputs (packages.container-*) require it by this name.
+    mk-shell-bin.url = "github:rrbutani/nix-mk-shell-bin";
   };
 
   nixConfig = {
